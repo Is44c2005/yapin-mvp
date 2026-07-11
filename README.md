@@ -4,14 +4,12 @@ Prototipo navegable del ecosistema de loyalty universitario Yapín, construido c
 módulo conceptual dentro de Blue. Next.js 15 (App Router) + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons.
 
 ## Pantallas incluidas
-- Onboarding – Paso 1 (`/onboarding/paso-1`)
-- Onboarding – Paso 2 (`/onboarding/paso-2`)
 - Home / "Para ti" (`/home`)
-- Descubre (`/descubre`)
+- Beneficios (`/beneficios`)
 - Detalle de beneficio (`/beneficio/[id]`)
-- Microlección (`/microleccion/[id]`)
-- Mi Progreso (`/progreso`)
-- Overlay "Yapitas obtenidas" (componente global `RewardOverlay`, se abre desde Detalle de beneficio y Microlección)
+- Notificaciones (`/notificaciones`)
+- Mi experiencia (`/mi-experiencia`) — balance, actividad, próximo canje, descubrimientos y recorrido basado en acciones reales (sin niveles ni XP)
+- Overlay de Yapín (componente global `RewardOverlay`, se abre desde Detalle de beneficio al reclamar un beneficio)
 
 ## Cómo correr
 
@@ -20,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000 — redirige automáticamente a Onboarding Paso 1.
+Abre http://localhost:3000 — redirige automáticamente a Home.
 
 ## Despliegue en Vercel
 
@@ -32,10 +30,10 @@ o conecta el repo directamente desde el dashboard de Vercel (framework autodetec
 
 ## Datos
 
-Todos los datos (beneficios, microlecciones, insignias, recompensas, carreras, intereses)
-están hardcodeados en `lib/data.ts`. El estado del prototipo (Yapitas, selecciones,
-progreso) vive en memoria vía React Context (`lib/store.tsx`) — se reinicia al recargar,
-que es el comportamiento esperado para un MVP de demo.
+Todos los datos (beneficios, beneficios por Yapitas) están hardcodeados en `lib/data.ts`.
+El estado del prototipo (Yapitas, beneficios reclamados) vive en memoria vía React Context
+(`lib/store.tsx`) — se reinicia al recargar, que es el comportamiento esperado para un MVP
+de demo.
 
 ## Design System
 

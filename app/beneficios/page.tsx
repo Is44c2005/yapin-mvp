@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Search } from "lucide-react";
 import { PhoneShell } from "@/components/PhoneShell";
 import { ContextHeader } from "@/components/ContextHeader";
-import { TabBar } from "@/components/TabBar";
+import { BottomNavigation } from "@/components/blu/BottomNavigation";
 import { CategoryChip } from "@/components/CategoryChip";
 import { DiscoveryListItem } from "@/components/DiscoveryListItem";
 import { RewardOverlay } from "@/components/RewardOverlay";
@@ -12,7 +12,7 @@ import { beneficios } from "@/lib/data";
 
 const categorias = ["Todos", "Comida", "Entretenimiento", "Viajes", "Académico"];
 
-export default function DescubrePage() {
+export default function BeneficiosPage() {
   const [categoria, setCategoria] = useState("Todos");
   const [query, setQuery] = useState("");
 
@@ -26,7 +26,7 @@ export default function DescubrePage() {
 
   return (
     <PhoneShell>
-      <ContextHeader title="Descubre" />
+      <ContextHeader title="Beneficios" />
 
       <div className="px-4 flex flex-col gap-4">
         <div className="h-11 rounded-pill bg-bg-subtle px-3.5 flex items-center gap-2">
@@ -52,11 +52,16 @@ export default function DescubrePage() {
             No encontramos beneficios con ese filtro.
           </p>
         ) : (
-          filtrados.map((b) => <DiscoveryListItem key={b.id} beneficio={b} />)
+          <>
+            <p className="text-[13px] text-text-secondary pb-1">
+              {filtrados.length} beneficios disponibles
+            </p>
+            {filtrados.map((b) => <DiscoveryListItem key={b.id} beneficio={b} />)}
+          </>
         )}
       </div>
 
-      <TabBar />
+      <BottomNavigation />
       <RewardOverlay />
     </PhoneShell>
   );

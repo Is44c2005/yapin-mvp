@@ -4,7 +4,7 @@ import { YapinProvider } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Yapín — Discover UDLA",
-  description: "Ecosistema de loyalty para universitarios Discover, dentro de Blue.",
+  description: "Descubre y aprovecha los beneficios del ecosistema Discover, dentro de Blue.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

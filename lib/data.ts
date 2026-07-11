@@ -7,43 +7,25 @@ export type Beneficio = {
   yapitas: number;
   descripcion: string;
   razonPersonalizacion: string;
-  microleccionId?: string;
+  incluye: string[];
+  terminosYCondiciones: string;
+  /** Recursos gráficos definitivos. Mientras no existan, los componentes muestran un placeholder neutro. */
+  logoUrl?: string;
+  bannerUrl?: string;
+  imagenPromocionalUrl?: string;
 };
 
-export type Microleccion = {
+export type BeneficioPorYapitas = {
   id: string;
-  titulo: string;
-  duracion: string;
-  contenido: string;
-  pregunta: string;
-  opciones: { texto: string; correcta: boolean }[];
-  yapitas: number;
+  nombre: string;
+  costo: number;
+  imagenUrl?: string;
 };
-
-export const carreras = [
-  "Administración de Empresas",
-  "Ingeniería en Sistemas",
-  "Diseño Gráfico",
-  "Comunicación",
-  "Arquitectura",
-  "Derecho",
-  "Psicología",
-  "Gastronomía",
-];
-
-export const intereses = [
-  { id: "comida", label: "Comida", icon: "Beef" },
-  { id: "entretenimiento", label: "Entretenimiento", icon: "Clapperboard" },
-  { id: "viajes", label: "Viajes", icon: "Plane" },
-  { id: "deporte", label: "Deporte", icon: "Dumbbell" },
-  { id: "tecnologia", label: "Tecnología", icon: "Cpu" },
-  { id: "moda", label: "Moda", icon: "Shirt" },
-] as const;
 
 export const beneficios: Beneficio[] = [
   {
     id: "papa-johns",
-    comercio: "Papa Johns",
+    comercio: "Papa John's",
     categoria: "Comida",
     badge: "2x1",
     tipoBadge: "descuento",
@@ -51,7 +33,15 @@ export const beneficios: Beneficio[] = [
     descripcion:
       "Disfruta de una promoción 2x1 en pizzas medianas y grandes presentando tu tarjeta Discover UDLA en cualquier local a nivel nacional.",
     razonPersonalizacion: "Porque te gusta pedir comida entre clases",
-    microleccionId: "pago-minimo",
+    incluye: [
+      "2x1 en pizzas medianas y grandes",
+      "Válido en pedidos para llevar y a domicilio",
+      "Aplica en todos los locales a nivel nacional",
+    ],
+    terminosYCondiciones:
+      "Válido presentando tu tarjeta Discover UDLA física o virtual. No acumulable con otras promociones. Sujeto a disponibilidad del local.",
+    logoUrl: "/comercios/papa-johns.png",
+    bannerUrl: "/comercios/papa-johns.png",
   },
   {
     id: "casa-milanesa",
@@ -63,18 +53,35 @@ export const beneficios: Beneficio[] = [
     descripcion:
       "2x1 en milanesas clásicas en Quito, Santo Domingo y Loja, válido de lunes a jueves.",
     razonPersonalizacion: "Porque te gusta descubrir nuevos lugares para comer",
+    incluye: [
+      "2x1 en milanesas clásicas",
+      "Válido de lunes a jueves",
+      "Disponible en Quito, Santo Domingo y Loja",
+    ],
+    terminosYCondiciones:
+      "Presenta tu tarjeta Discover UDLA al momento de pagar. No válido en feriados ni días festivos. Un beneficio por mesa.",
+    logoUrl: "/comercios/la-casa-de-la-milanesa.png",
+    bannerUrl: "/comercios/la-casa-de-la-milanesa.png",
   },
   {
     id: "fridays",
     comercio: "Friday's",
     categoria: "Comida",
-    badge: "2x1 + 15 yapitas",
+    badge: "2x1 + 15 Yapitas",
     tipoBadge: "yapitas",
     yapitas: 15,
     descripcion:
       "2x1 en platos fuertes seleccionados en Quito y Guayaquil, además de Yapitas extra por tu primera visita del mes.",
     razonPersonalizacion: "Porque sueles salir los fines de semana",
-    microleccionId: "corte-tarjeta",
+    incluye: [
+      "2x1 en platos fuertes seleccionados",
+      "Yapitas extra por tu primera visita del mes",
+      "Válido en Quito y Guayaquil",
+    ],
+    terminosYCondiciones:
+      "Aplica en platos fuertes seleccionados del menú. Las Yapitas adicionales solo se otorgan en la primera visita de cada mes. Presenta tu tarjeta Discover UDLA.",
+    logoUrl: "/comercios/fridays.png",
+    bannerUrl: "/comercios/fridays.png",
   },
   {
     id: "monte-selva",
@@ -86,6 +93,15 @@ export const beneficios: Beneficio[] = [
     descripcion:
       "10% de descuento en hospedaje presentando tu tarjeta Discover UDLA, válido todo el año excepto feriados.",
     razonPersonalizacion: "Porque te interesan los planes de fin de semana",
+    incluye: [
+      "10% de descuento en hospedaje",
+      "Válido todo el año excepto feriados",
+      "Aplica en todas las cabañas del complejo",
+    ],
+    terminosYCondiciones:
+      "Descuento aplicable sobre la tarifa regular, no acumulable con otras promociones. Sujeto a disponibilidad. Presenta tu tarjeta Discover UDLA al hacer el check-in.",
+    logoUrl: "/comercios/monte-selva.png",
+    bannerUrl: "/comercios/monte-selva.png",
   },
   {
     id: "carmine",
@@ -96,66 +112,29 @@ export const beneficios: Beneficio[] = [
     yapitas: 5,
     descripcion: "2x1 en pastas artesanales en el local de Quito.",
     razonPersonalizacion: "Porque te gusta la comida italiana",
-  },
-];
-
-export const microlecciones: Microleccion[] = [
-  {
-    id: "pago-minimo",
-    titulo: "¿Qué es el pago mínimo?",
-    duracion: "2 min",
-    contenido:
-      "El pago mínimo es el valor más bajo que puedes pagar de tu tarjeta de crédito para mantenerla al día. Pagar solo el mínimo evita que te reporten como moroso, pero genera intereses sobre el saldo restante. Pagar el total de tu estado de cuenta cada mes es la forma más inteligente de evitar esos intereses.",
-    pregunta: "¿Qué pasa si solo pagas el pago mínimo cada mes?",
-    opciones: [
-      { texto: "Tu tarjeta se bloquea automáticamente", correcta: false },
-      { texto: "Generas intereses sobre el saldo restante", correcta: true },
-      { texto: "Ganas más Yapitas", correcta: false },
+    incluye: [
+      "2x1 en pastas artesanales",
+      "Válido en el local de Quito",
+      "Aplica en el menú de pastas de la casa",
     ],
-    yapitas: 15,
-  },
-  {
-    id: "corte-tarjeta",
-    titulo: "Entendiendo el corte de tu tarjeta",
-    duracion: "2 min",
-    contenido:
-      "La fecha de corte es el día en que se cierra tu ciclo de facturación. Todo lo que consumas antes de esa fecha aparece en tu siguiente estado de cuenta. Conocer tu fecha de corte te ayuda a planificar compras grandes y organizar tus pagos sin sorpresas.",
-    pregunta: "¿Para qué te sirve conocer tu fecha de corte?",
-    opciones: [
-      { texto: "Para planificar compras grandes y tus pagos", correcta: true },
-      { texto: "Para ganar cashback automático", correcta: false },
-      { texto: "No tiene ninguna utilidad práctica", correcta: false },
-    ],
-    yapitas: 15,
+    terminosYCondiciones:
+      "Presenta tu tarjeta Discover UDLA antes de ordenar. No válido para servicio a domicilio. Un beneficio por mesa.",
+    logoUrl: "/comercios/carmine.jpg",
+    bannerUrl: "/comercios/carmine.jpg",
   },
 ];
 
-export const etapas = [
-  "Recién llegado",
-  "Explorador Discover",
-  "Estudiante activo",
-  "Embajador Discover",
-];
-
-export const insignias = [
-  { id: "1", nombre: "Primer descubrimiento", desbloqueada: true },
-  { id: "2", nombre: "Primera lección", desbloqueada: true },
-  { id: "3", nombre: "Racha de 3 días", desbloqueada: true },
-  { id: "4", nombre: "Racha de 7 días", desbloqueada: false },
-  { id: "5", nombre: "Explorador gastro", desbloqueada: true },
-  { id: "6", nombre: "Explorador viajes", desbloqueada: false },
-  { id: "7", nombre: "100 Yapitas", desbloqueada: true },
-  { id: "8", nombre: "5 beneficios reclamados", desbloqueada: false },
-];
-
-export const recompensas = [
+export const beneficiosPorYapitas: BeneficioPorYapitas[] = [
   { id: "r1", nombre: "Cashback simulado $2", costo: 100 },
   { id: "r2", nombre: "Entrada a evento universitario", costo: 200 },
   { id: "r3", nombre: "Sorteo mensual", costo: 50 },
+  { id: "r4", nombre: "Cashback simulado $5", costo: 500 },
 ];
 
 export const usuarioDemo = {
   nombre: "Daniela",
   iniciales: "DM",
-  rachaDias: 4,
 };
+
+/** Ilustración oficial del personaje Yapín (moneda). Usar solo en momentos importantes: overlay, Mi experiencia, estados vacíos. */
+export const YAPIN_PERSONAJE_URL = "/yapin/yapin-personaje.png";
